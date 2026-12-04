@@ -82,3 +82,7 @@ The build fails on:
 - a duplicate title or description
 
 It warns about titles over 65 characters and descriptions outside 70 to 165 characters.
+
+## License
+
+[GPL-3.0](LICENSE). You may use, change and share this code freely, in all six jurisdictions, subject to whichever of them is in charge of the building. Mars has not been consulted.

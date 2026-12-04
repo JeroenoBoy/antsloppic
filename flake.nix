@@ -19,6 +19,11 @@
             fileset = pkgs.lib.fileset.unions [ ./src ./tools ];
           };
           nativeBuildInputs = [ pkgs.perl ];
+          meta = {
+            description = "Antsloppic, a satirical sovereign-cloud website";
+            homepage = "https://antsloppic.com";
+            license = pkgs.lib.licenses.gpl3Only;
+          };
           # The build also runs the link / rickroll / spelling checks and fails on any.
           buildPhase = ''
             runHook preBuild
