@@ -1,0 +1,49 @@
+/* ---------- Footer ---------- */
+
+.site-footer {
+  background: var(--slate);
+  color: #d8d5cb;
+  padding-block: clamp(64px, 8vw, 104px) 40px;
+}
+.site-footer a { color: #ece9e0; text-decoration: none; }
+.site-footer a:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--clay); }
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(4, 1fr);
+  gap: 40px 32px;
+}
+.footer-grid h2 {
+  font: 500 0.875rem/1.2 var(--sans);
+  color: #a19e94;
+  letter-spacing: 0;
+  margin-bottom: 18px;
+}
+.footer-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-size: 0.9375rem; }
+.footer-brand .wordmark { color: #fff; }
+.footer-brand p { margin-top: 20px; font-size: 0.9375rem; color: #b4b1a7; max-width: 30ch; }
+.footer-base {
+  margin-top: 72px;
+  padding-top: 28px;
+  border-top: 1px solid #3a3936;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px;
+  font-size: 0.8125rem; color: #a19e94;
+}
+.footer-base p { max-width: 70ch; }
+@media (max-width: 900px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+
+
+/* Credit to the agency that built the site, which is in turn hosted by us. */
+.footer-base__side { display: grid; justify-items: end; gap: 14px; text-align: right; }
+.footer-credit {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: #a19e94; text-decoration: none;
+}
+.footer-credit img { display: block; height: 40px; width: auto; transition: opacity 0.2s var(--ease-out, ease); }
+.footer-credit:hover { color: var(--ivory); }
+.footer-credit:hover img { opacity: 0.85; }
+@media (max-width: 700px) {
+  .footer-base__side { justify-items: start; text-align: left; }
+}

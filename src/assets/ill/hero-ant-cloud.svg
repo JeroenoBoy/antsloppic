@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" fill="none" role="img" aria-label="A small ant carrying an enormous cloud on its back. Servers, a database, a kitchen sink, a rubber duck and the planet Mars poke out of the top.">
+  <rect width="1200" height="560" fill="#D97757"/>
+  <g stroke="#141413" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- ground -->
+    <path d="M70 492 C 260 486, 420 497, 610 490 S 960 486, 1130 494"/>
+    <path d="M190 510 C 230 508, 262 511, 290 509" stroke-width="2.4"/>
+    <path d="M880 512 C 930 509, 980 513, 1020 510" stroke-width="2.4"/>
+
+    <!-- things poking out of the cloud -->
+    <!-- server rack -->
+    <g transform="rotate(-8 430 150)">
+      <rect x="388" y="78" width="88" height="128" rx="6" fill="#E3DACC"/>
+      <path d="M402 104 H462 M402 128 H462 M402 152 H462"/>
+      <circle cx="404" cy="92" r="3.5" fill="#788C5D" stroke="none"/>
+      <circle cx="416" cy="92" r="3.5" fill="#141413" stroke="none"/>
+    </g>
+    <!-- database cylinder -->
+    <g transform="rotate(6 560 120)">
+      <path d="M512 72 V160 C512 176 608 176 608 160 V72" fill="#CBCADB"/>
+      <ellipse cx="560" cy="72" rx="48" ry="15" fill="#CBCADB"/>
+      <path d="M512 102 C512 118 608 118 608 102 M512 132 C512 148 608 148 608 132"/>
+    </g>
+    <!-- Mars -->
+    <circle cx="700" cy="92" r="46" fill="#B4552F"/>
+    <path d="M672 78 C 680 70, 692 72, 694 82" stroke-width="2.4"/>
+    <circle cx="716" cy="108" r="8" stroke-width="2.4"/>
+    <circle cx="690" cy="118" r="4" stroke-width="2.2"/>
+    <!-- kitchen sink -->
+    <g transform="rotate(10 830 140)">
+      <path d="M770 136 H890 L878 196 H782 Z" fill="#BCD1CA"/>
+      <path d="M826 136 V104 C826 90 850 90 850 104 V112"/>
+      <path d="M842 112 H858"/>
+    </g>
+    <!-- rubber duck -->
+    <g transform="translate(276 112) rotate(-12)">
+      <path d="M0 40 C0 20 20 14 34 22 C34 4 58 0 64 18 C68 28 62 36 54 38 C70 40 74 56 62 64 C44 74 6 70 0 40 Z" fill="#EBDBBC"/>
+      <path d="M64 18 L80 22 L66 28" fill="#D4A27F"/>
+      <circle cx="52" cy="16" r="2.6" fill="#141413" stroke="none"/>
+    </g>
+
+    <!-- the cloud -->
+    <path d="M250 360
+             C 196 360, 178 300, 222 276
+             C 206 230, 262 196, 306 216
+             C 318 168, 386 156, 418 196
+             C 446 150, 520 146, 548 190
+             C 582 150, 660 152, 680 198
+             C 716 160, 794 172, 802 222
+             C 850 206, 902 236, 892 280
+             C 944 290, 950 358, 892 364
+             C 880 392, 820 398, 800 378
+             C 770 404, 700 404, 680 380
+             C 640 404, 560 402, 540 378
+             C 504 402, 430 400, 412 376
+             C 380 398, 300 398, 290 372
+             C 274 376, 258 372, 250 360 Z" fill="#FAF9F5"/>
+    <path d="M330 318 C 360 300, 392 306, 404 326" stroke-width="2.4"/>
+    <path d="M720 300 C 748 284, 784 290, 796 312" stroke-width="2.4"/>
+    <path d="M540 268 C 562 254, 590 258, 600 274" stroke-width="2.4"/>
+
+    <!-- ant legs (back side, drawn first) -->
+    <path d="M560 444 L540 470 L522 491" stroke-width="2.6"/>
+    <path d="M598 446 L604 470 L596 491" stroke-width="2.6"/>
+    <path d="M628 442 L652 466 L668 491" stroke-width="2.6"/>
+    <!-- ant front legs holding the cloud -->
+    <path d="M640 424 L676 404 L692 380"/>
+    <path d="M630 420 L654 396 L660 378"/>
+
+    <!-- ant body -->
+    <ellipse cx="510" cy="432" rx="58" ry="38" fill="#141413" transform="rotate(-6 510 432)"/>
+    <path d="M566 430 C 572 428, 578 428, 582 430" stroke-width="5"/>
+    <ellipse cx="606" cy="428" rx="30" ry="18" fill="#141413" transform="rotate(-10 606 428)"/>
+    <circle cx="660" cy="410" r="24" fill="#141413"/>
+    <circle cx="668" cy="404" r="5.5" fill="#FAF9F5" stroke="none"/>
+    <circle cx="670" cy="404" r="2.4" fill="#141413" stroke="none"/>
+    <!-- antennae -->
+    <path d="M664 388 C 674 360, 694 350, 712 352 L 728 336"/>
+    <path d="M652 388 C 654 362, 668 344, 686 340 L 698 322"/>
+    <!-- mandible -->
+    <path d="M680 420 C 690 424, 692 430, 686 434"/>
+    <!-- near legs -->
+    <path d="M556 452 L530 474 L512 494"/>
+    <path d="M598 444 L594 470 L578 494"/>
+    <path d="M622 440 L640 468 L650 494"/>
+    <!-- sweat -->
+    <path d="M700 384 C 704 376, 708 372, 710 368 C 714 376, 712 384, 706 386 C 702 387, 700 386, 700 384 Z" fill="#6A9BCC" stroke-width="2"/>
+    <path d="M714 412 C 718 404, 722 400, 724 396 C 728 404, 726 412, 720 414 C 716 415, 714 414, 714 412 Z" fill="#6A9BCC" stroke-width="2"/>
+  </g>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none" role="img" aria-label="A rocket carrying a server rack strapped to its side, lifting off past a small ant waving goodbye.">
+  <rect width="480" height="360" fill="#6A9BCC"/>
+  <g stroke="#141413" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="410" cy="62" r="26" fill="#B4552F"/>
+    <circle cx="402" cy="56" r="5" stroke-width="2.2"/>
+    <path d="M40 318 H440"/>
+    <!-- exhaust cloud -->
+    <path d="M196 318 C 170 318, 166 290, 190 284 C 186 262, 214 254, 228 266 C 238 248, 268 250, 272 270 C 292 262, 314 280, 302 298 C 320 304, 314 318, 296 318 Z" fill="#FAF9F5"/>
+    <!-- flame -->
+    <path d="M232 262 C 228 244, 236 232, 246 222 C 256 232, 262 246, 258 262 C 252 270, 238 270, 232 262 Z" fill="#D97757"/>
+    <!-- rocket body -->
+    <path d="M226 226 V112 C 226 76, 246 52, 246 52 C 246 52, 266 76, 266 112 V226 Z" fill="#FAF9F5"/>
+    <path d="M226 192 L204 226 H226 Z M266 192 L288 226 H266 Z" fill="#D97757"/>
+    <circle cx="246" cy="112" r="11" fill="#CBCADB"/>
+    <!-- strapped server -->
+    <rect x="276" y="118" width="46" height="70" rx="4" fill="#E3DACC" transform="rotate(4 299 153)"/>
+    <path d="M284 136 H316 M283 152 H315 M282 168 H314" stroke-width="2.2"/>
+    <path d="M262 132 L282 130 M262 176 L280 178" stroke-width="2.2"/>
+    <!-- ant waving -->
+    <ellipse cx="96" cy="300" rx="20" ry="14" fill="#141413"/>
+    <ellipse cx="122" cy="290" rx="10" ry="8" fill="#141413"/>
+    <circle cx="140" cy="274" r="11" fill="#141413"/>
+    <path d="M144 264 C 148 252, 156 248, 162 250"/>
+    <path d="M128 284 L146 258 L156 236" />
+    <path d="M150 236 l6 -6 M156 236 l8 -2" stroke-width="2.2"/>
+    <path d="M86 312 L80 318 M104 312 L106 318 M120 298 L126 318"/>
+  </g>
+</svg>

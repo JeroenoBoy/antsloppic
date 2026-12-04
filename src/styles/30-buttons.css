@@ -1,0 +1,46 @@
+/* ---------- Buttons ---------- */
+
+.btn {
+  --bg: var(--ink);
+  --fg: var(--ivory);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 44px;
+  padding: 0.7em 1.25em;
+  border-radius: var(--radius);
+  border: 1px solid var(--bg);
+  background: var(--bg);
+  color: var(--fg);
+  font: 500 1rem/1.1 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s var(--ease-out);
+}
+.btn:hover { --bg: var(--slate-2); }
+.btn:active { transform: translateY(1px); }
+.btn--ghost {
+  --bg: transparent;
+  --fg: var(--ink);
+  border-color: var(--line-strong);
+}
+.btn--ghost:hover { --bg: var(--paper); border-color: var(--ink); }
+.btn--light { --bg: var(--ivory); --fg: var(--ink); }
+.btn--light:hover { --bg: var(--paper); }
+.btn--sm { min-height: 38px; padding: 0.5em 0.95em; font-size: 0.9375rem; }
+.btn .arrow { width: 14px; height: 14px; transition: transform 0.25s var(--ease-out); }
+.btn:hover .arrow { transform: translateX(3px); }
+
+.link-arrow {
+  display: inline-flex; align-items: center; gap: 0.4em;
+  font-weight: 500; text-decoration: none;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 2px;
+  transition: border-color 0.2s;
+}
+.link-arrow:hover { border-color: var(--ink); }
+.link-arrow svg { width: 14px; height: 14px; transition: transform 0.25s var(--ease-out); }
+.link-arrow:hover svg { transform: translateX(3px); }
+

@@ -1,0 +1,71 @@
+/* ---------- Header ---------- */
+
+.site-header {
+  position: sticky; top: 0; z-index: 40;
+  background: color-mix(in srgb, var(--ivory) 92%, transparent);
+  backdrop-filter: saturate(1.2) blur(10px);
+  -webkit-backdrop-filter: saturate(1.2) blur(10px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.site-header.is-scrolled { border-bottom-color: var(--line); }
+.site-header .wrap {
+  display: flex; align-items: center; gap: 24px;
+  min-height: 68px;
+}
+.wordmark {
+  display: inline-flex; align-items: center; gap: 10px;
+  text-decoration: none;
+  font: 600 1.0625rem/1 var(--sans);
+  letter-spacing: 0.16em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.wordmark img { width: 26px; height: 26px; }
+.wordmark .slash { font-weight: 400; letter-spacing: 0; margin-inline: 0.02em 0.12em; }
+
+.nav { display: flex; gap: 4px; margin-left: auto; margin-right: auto; }
+.nav a {
+  padding: 8px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  transition: background-color 0.2s, color 0.2s;
+}
+.nav a:hover { background: var(--paper); color: var(--ink); }
+.nav a[aria-current="page"] { color: var(--ink); background: var(--paper); }
+
+.header-actions { display: flex; gap: 8px; align-items: center; }
+
+.menu-btn {
+  display: none;
+  width: 44px; height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  align-items: center; justify-content: center;
+}
+.menu-btn svg { width: 20px; height: 20px; }
+
+@media (max-width: 900px) {
+  .nav {
+    position: absolute; left: 0; right: 0; top: 100%;
+    flex-direction: column; gap: 0;
+    padding: 8px var(--gutter) 20px;
+    background: var(--ivory);
+    border-bottom: 1px solid var(--line);
+    display: none;
+  }
+  .nav.is-open { display: flex; }
+  .nav a { padding: 14px 4px; border-radius: 0; border-bottom: 1px solid var(--line); font-size: 1.0625rem; }
+  .nav a:hover, .nav a[aria-current="page"] { background: transparent; }
+  .menu-btn { display: inline-flex; }
+  .header-actions { margin-left: auto; }
+}
+@media (max-width: 420px) {
+  .header-actions .btn { display: none; }
+}
+

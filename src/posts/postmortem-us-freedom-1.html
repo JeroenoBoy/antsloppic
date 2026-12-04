@@ -1,0 +1,46 @@
+<!--TITLE: Postmortem: the us-freedom-1 outage of November 29-->
+<!--CAT: Engineering-->
+<!--DATE: 2026-12-03-->
+<!--AUTHOR: Antsloppic Reliability Team-->
+<!--LEDE: For six hours, customers in us-freedom-1 could not reach their workloads, our status page, or us. Here is what happened, and what we learned not to say about it.-->
+<!--TILE: assets/ill/tile-outage.svg|kraft|An ant with a clipboard calmly inspects a server rack that is giving off a small cloud of smoke.-->
+<h2>Summary</h2>
+<p>On November 29, between 14:02 and 20:11 UTC, us-freedom-1 experienced what our internal tooling classified as “a degradation” and what our customers classified using words we cannot publish in four of our six regions.</p>
+<p>During this period our status page remained green. We want to be clear that this was not a failure of the status page. The status page is always green. That is the product.</p>
+
+<h2>Timeline</h2>
+<div class="post-table" role="region" aria-label="Timeline" tabindex="0">
+<table>
+  <thead><tr><th scope="col">Time (UTC)</th><th scope="col">Event</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">14:02</td><td>An engineer renames a DNS record from <code>api</code> to <code>api-final</code>.</td></tr>
+    <tr><td class="mono">14:03</td><td>Everything stops.</td></tr>
+    <tr><td class="mono">14:09</td><td>On-call is paged. On-call is also hosted in us-freedom-1 and does not receive the page.</td></tr>
+    <tr><td class="mono">14:40</td><td>Customers notice. A customer in eu-sovereign-1 is unaffected but files a ticket in solidarity.</td></tr>
+    <tr><td class="mono">15:15</td><td>Clod is asked to diagnose the issue. Clod provisions 3 new Kubernetes clusters to investigate.</td></tr>
+    <tr><td class="mono">16:30</td><td>The incident channel reaches 1,400 members, 1,396 of whom are observers.</td></tr>
+    <tr><td class="mono">18:00</td><td>Root cause identified: it was DNS.</td></tr>
+    <tr><td class="mono">20:11</td><td>The record is renamed back to <code>api</code>. Everything resumes. Nobody says anything for a while.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Root cause</h2>
+<p>It was DNS. It is always DNS. We have checked, and in 100% of our postmortems since founding, it was DNS, including one about a coffee machine.</p>
+
+<h2>Impact</h2>
+<ul>
+  <li>All workloads in us-freedom-1 were unreachable.</li>
+  <li>Approximately 30% of the rest of the internet was also unreachable, as is traditional for this region.</li>
+  <li>kp-juche-1 was unaffected, as it was 03:02 local time and the region was asleep.</li>
+  <li>mars-olympus-1 will find out in about 20 minutes.</li>
+</ul>
+
+<h2>What we are changing</h2>
+<p>We take reliability extremely seriously, which is why we are introducing the following measures:</p>
+<ul>
+  <li>DNS records may now only be renamed by two engineers at once, holding hands.</li>
+  <li>On-call engineers will be hosted in a second region. We have chosen ru-cold-1, where they will stay alert.</li>
+  <li>We are extending our SLA credits from 10% to 10% of 10%, applied to your next outage.</li>
+</ul>
+<blockquote><p>We apologise to every affected customer. We also apologise to the customers who were not affected, for the anxiety.</p></blockquote>

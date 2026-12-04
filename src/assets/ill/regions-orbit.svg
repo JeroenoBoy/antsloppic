@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" fill="none" role="img" aria-label="Diagram: Earth on the left with five region pins, a dashed transfer orbit arcing to Mars on the right with one region pin.">
+  <rect width="1200" height="520" fill="#141413"/>
+  <g stroke="#FAF9F5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- stars -->
+    <g fill="#FAF9F5" stroke="none" opacity="0.7">
+      <circle cx="80" cy="60" r="1.6"/><circle cx="210" cy="460" r="1.4"/><circle cx="520" cy="70" r="1.8"/>
+      <circle cx="640" cy="450" r="1.3"/><circle cx="760" cy="110" r="1.5"/><circle cx="1100" cy="80" r="1.7"/>
+      <circle cx="1140" cy="430" r="1.4"/><circle cx="900" cy="480" r="1.2"/><circle cx="430" cy="490" r="1.6"/>
+      <circle cx="40" cy="300" r="1.3"/><circle cx="1010" cy="250" r="1.1"/>
+    </g>
+    <!-- transfer orbit -->
+    <path d="M420 200 C 600 40, 820 60, 944 196" stroke-width="2.4" stroke-dasharray="2 12"/>
+    <path d="M930 176 L946 198 L920 196" stroke-width="2.4"/>
+    <!-- earth -->
+    <circle cx="280" cy="270" r="190" fill="#6A9BCC" stroke-width="3"/>
+    <!-- loose continents -->
+    <path d="M150 170 C 190 140, 260 150, 290 176 C 310 196, 290 214, 262 216 C 240 220, 232 244, 206 246 C 176 250, 150 226, 140 206 C 134 192, 138 178, 150 170 Z" fill="#788C5D" stroke-width="2.6"/>
+    <path d="M200 268 C 226 260, 250 278, 246 304 C 242 334, 232 366, 214 380 C 200 360, 192 330, 190 306 C 188 288, 190 274, 200 268 Z" fill="#788C5D" stroke-width="2.6"/>
+    <path d="M300 150 C 340 132, 402 146, 430 186 C 446 212, 432 236, 404 236 C 386 236, 372 250, 352 252 C 330 254, 318 236, 322 218 C 326 200, 304 196, 298 180 C 294 168, 294 156, 300 150 Z" fill="#788C5D" stroke-width="2.6"/>
+    <path d="M326 266 C 346 258, 366 268, 368 292 C 370 322, 352 352, 336 354 C 320 356, 316 330, 316 306 C 316 288, 316 272, 326 266 Z" fill="#788C5D" stroke-width="2.6"/>
+    <!-- pins: eu, us, cn, ru, kp -->
+    <g stroke="#141413" stroke-width="2.4">
+      <circle cx="330" cy="178" r="9" fill="#FAF9F5"/>
+      <circle cx="196" cy="204" r="9" fill="#FAF9F5"/>
+      <circle cx="398" cy="214" r="9" fill="#FAF9F5"/>
+      <circle cx="384" cy="166" r="9" fill="#FAF9F5"/>
+      <circle cx="420" cy="196" r="9" fill="#D97757"/>
+    </g>
+    <!-- mars -->
+    <circle cx="1000" cy="290" r="88" fill="#B4552F" stroke-width="3"/>
+    <path d="M944 250 C 960 236, 984 240, 990 258" stroke-width="2.4"/>
+    <circle cx="1030" cy="320" r="16" stroke-width="2.4"/>
+    <circle cx="978" cy="334" r="8" stroke-width="2.2"/>
+    <circle cx="1022" cy="246" r="9" fill="#FAF9F5" stroke="#141413" stroke-width="2.4"/>
+  </g>
+  <g font-family="JetBrains Mono, monospace" font-size="17" fill="#FAF9F5">
+    <text x="682" y="160" text-anchor="middle">225,000,000 km (average)</text>
+    <text x="1000" y="414" text-anchor="middle">mars-olympus-1</text>
+    <text x="280" y="496" text-anchor="middle">5 terrestrial regions</text>
+  </g>
+</svg>

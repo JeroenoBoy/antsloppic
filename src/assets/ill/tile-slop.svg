@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none" role="img" aria-label="An ant tipping a bucket of content into a funnel labelled with nothing in particular.">
+  <rect width="480" height="360" fill="#EBDBBC"/>
+  <g stroke="#141413" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 316 H440"/>
+    <!-- funnel -->
+    <path d="M250 180 H400 L344 244 V300 H306 V244 Z" fill="#FAF9F5"/>
+    <!-- bucket tilted -->
+    <g transform="rotate(38 210 120)">
+      <path d="M160 80 H260 L248 170 H172 Z" fill="#D97757"/>
+      <path d="M160 80 C 160 50, 260 50, 260 80" />
+    </g>
+    <!-- the stream of slop -->
+    <path d="M262 132 C 290 140, 304 156, 312 182 C 318 160, 332 150, 346 156" fill="none" stroke-width="2.4"/>
+    <circle cx="300" cy="150" r="7" fill="#788C5D"/>
+    <circle cx="322" cy="166" r="5" fill="#6A9BCC"/>
+    <rect x="276" y="138" width="12" height="12" fill="#CBCADB" transform="rotate(20 282 144)"/>
+    <path d="M330 136 l6 10 l-12 0 z" fill="#C46686"/>
+    <!-- puddle -->
+    <path d="M286 314 C 300 302, 356 302, 368 314" fill="#788C5D"/>
+    <!-- ant -->
+    <ellipse cx="100" cy="270" rx="34" ry="24" fill="#141413"/>
+    <ellipse cx="148" cy="258" rx="18" ry="12" fill="#141413"/>
+    <circle cx="180" cy="242" r="16" fill="#141413"/>
+    <path d="M184 228 C 192 210, 204 204, 214 206"/>
+    <path d="M160 248 L182 214 L196 178 M152 250 L170 210 L188 170"/>
+    <path d="M84 290 L76 316 M108 292 L110 316 M140 268 L150 316"/>
+  </g>
+</svg>

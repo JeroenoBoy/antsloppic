@@ -1,0 +1,26 @@
+<!--TITLE: Interpretability: we finally understand our bill-->
+<!--CAT: Research-->
+<!--DATE: 2026-10-09-->
+<!--AUTHOR: Antsloppic Interpretability Team-->
+<!--LEDE: For years, cloud bills have been treated as black boxes. Our researchers opened ours up and traced every line item to its cause. Nobody else can follow the paper.-->
+<!--TILE: assets/ill/tile-slop.svg|manilla|An ant tipping a bucket of content into a funnel.-->
+<p>A modern cloud invoice contains millions of line items interacting in ways that no single engineer understands. Customers see the total. They rarely see why. Today we share early results from our effort to make the bill interpretable, at least to us.</p>
+
+<h2>Method</h2>
+<p>We trained a sparse autoencoder on 40 billion invoice lines and looked for features: directions in billing space that correspond to human-understandable concepts. We found 1,412 of them, one for each service, plus a few we did not expect.</p>
+
+<h2>Features we found</h2>
+<ul>
+  <li><strong>The egress feature.</strong> Activates whenever data moves anywhere. Strongly correlated with the customer saying “wait, what?”</li>
+  <li><strong>The Mars feature.</strong> Multiplies every other feature by the cost of a rocket.</li>
+  <li><strong>The forgotten-cluster feature.</strong> Fires for Kubernetes clusters with no workloads, created by Clod “just in case”. Present on 98% of invoices.</li>
+  <li><strong>The sovereignty feature.</strong> Adds a fee for each jurisdiction your data is subject to. Most customers are subject to more than they think.</li>
+  <li><strong>The vibe feature.</strong> We do not know what this one does. It is the largest line on most bills.</li>
+</ul>
+
+<h2>Steering</h2>
+<p>Once a feature is identified, it can be steered. When we amplified the egress feature in a test account, the bill grew until it described the egress of the entire company, then the city, then, briefly, the concept of leaving. We have not deployed this to customers. Yet.</p>
+
+<h2>Limitations</h2>
+<p>Our method explains about 31% of a typical bill. The other 69% remains uninterpretable, including to our finance team, who have asked us to stop publishing this research.</p>
+<blockquote><p>Understanding the bill does not make it smaller. But it does make it feel smaller, which our survey suggests is 80% as good.</p></blockquote>

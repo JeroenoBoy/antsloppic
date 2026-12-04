@@ -1,0 +1,65 @@
+/* =========================================================
+   Regions
+   ========================================================= */
+
+.regions-art { margin: clamp(40px, 6vw, 72px) 0 0; aspect-ratio: 1200 / 520; background: var(--ink); }
+@media (max-width: 700px) { .regions-art { border-radius: 12px; } }
+
+.explorer__grid {
+  margin-top: clamp(32px, 4vw, 56px);
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 32px clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+.explorer__tabs { display: grid; border-top: 1px solid var(--ink); position: sticky; top: 92px; }
+.explorer__tabs [role="tab"] {
+  display: grid; gap: 2px; text-align: left;
+  padding: 16px 12px 16px 16px;
+  border: 0; border-bottom: 1px solid var(--line);
+  background: transparent; color: var(--ink-2);
+  font: inherit; font-size: 0.9375rem; cursor: pointer;
+  position: relative;
+  transition: background-color 0.2s, color 0.2s;
+}
+.explorer__tabs [role="tab"] .mono { font-size: 0.875rem; font-weight: 500; color: var(--ink); }
+.explorer__tabs [role="tab"]:hover { background: var(--paper); }
+.explorer__tabs [role="tab"][aria-selected="true"] { background: var(--ink); color: #d8d5cb; }
+.explorer__tabs [role="tab"][aria-selected="true"] .mono { color: var(--ivory); }
+
+.region { display: grid; gap: 28px; scroll-margin-top: 100px; }
+.explorer.is-tabbed .region[hidden] { display: none; }
+.explorer:not(.is-tabbed) .region + .region { margin-top: 72px; }
+.region__head { display: grid; gap: 8px; padding-bottom: 24px; border-bottom: 6px solid var(--accent, var(--clay)); }
+.region__head .h2 { font-family: var(--mono); font-size: clamp(1.6rem, 3.4vw, 2.6rem); font-weight: 500; letter-spacing: -0.03em; }
+.region__where { color: var(--muted); font-size: 1.0625rem; }
+.region__pitch { font-family: var(--serif); font-size: clamp(1.3rem, 2.2vw, 1.75rem); line-height: 1.35; max-width: 34ch; }
+.region__facts { margin: 0; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.region__facts div { padding: 16px 24px 16px 0; border-bottom: 1px solid var(--line); }
+.region__facts dt { font-size: 0.875rem; color: var(--muted); }
+.region__facts dd { margin: 4px 0 0; font-size: 1.0625rem; }
+.region .btn { justify-self: start; }
+.explorer.is-tabbed .region { animation: region-in 0.5s var(--ease-out); }
+@keyframes region-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 900px) {
+  .explorer__grid { grid-template-columns: 1fr; }
+  .explorer__tabs {
+    position: static; display: flex; overflow-x: auto; scrollbar-width: none;
+    border-top: 0; gap: 6px;
+    margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter);
+  }
+  .explorer__tabs::-webkit-scrollbar { display: none; }
+  .explorer__tabs [role="tab"] { flex: none; border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 10px 14px; }
+  .explorer__tabs [role="tab"] > span:last-child { display: none; }
+}
+@media (max-width: 560px) { .region__facts { grid-template-columns: 1fr; } }
+
+.table-scroll { overflow-x: auto; border-top: 1px solid var(--ink); }
+.compare { width: 100%; min-width: 980px; border-collapse: collapse; font-size: 0.9375rem; }
+.compare th, .compare td { text-align: left; padding: 16px 16px 16px 0; border-bottom: 1px solid var(--line-strong); vertical-align: top; }
+.compare thead th { white-space: nowrap; font-size: 0.8125rem; font-weight: 500; color: var(--ink); padding-top: 18px; }
+.compare tbody th { font-weight: 500; width: 11rem; }
+.compare td { color: var(--ink-2); }
+.compare__note { margin-top: 16px; }
+

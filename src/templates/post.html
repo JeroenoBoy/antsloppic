@@ -1,0 +1,27 @@
+<article class="post">
+  <header class="wrap post-head{{HEAD_MOD}}">
+    <div class="post-head__text">
+      <h1 class="display post-head__title">{{TITLE}}</h1>
+      <p class="lede">{{LEDE}}</p>
+      <p class="post-meta"><a href="blog.html#{{CATSLUG}}">{{CAT}}</a><span><time datetime="{{DATE}}">{{LONG}}</time></span><span>{{AUTHOR}}</span></p>
+    </div>
+    {{ART}}
+  </header>
+  <div class="wrap post-wrap">
+    <div class="prose post-body">
+{{BODY}}
+    </div>
+  </div>
+</article>
+
+<section class="section section--paper post-rel" aria-labelledby="rel-title">
+  <div class="wrap">
+    <div class="split-head">
+      <h2 class="h2" id="rel-title">More from Antsloppic</h2>
+      <a class="link-arrow" href="blog.html">All posts {{> icon-arrow}}</a>
+    </div>
+    <ul class="post-rel__list">
+{{RELATED}}
+    </ul>
+  </div>
+</section>

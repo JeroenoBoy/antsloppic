@@ -1,0 +1,8 @@
+# Build output: run `perl tools/build.pl`
+/dist/
+
+# impeccable screenshots and scratch review images
+/.impeccable/review/
+
+# nix build output
+/result

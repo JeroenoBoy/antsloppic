@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none" role="img" aria-label="An ant in a necktie standing behind an enormous stack of contracts.">
+  <rect width="480" height="360" fill="#BCD1CA"/>
+  <g stroke="#141413" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 310 H440"/>
+    <rect x="250" y="270" width="150" height="40" fill="#FAF9F5"/>
+    <rect x="258" y="232" width="138" height="38" fill="#FAF9F5"/>
+    <rect x="246" y="194" width="146" height="38" fill="#FAF9F5"/>
+    <rect x="262" y="156" width="134" height="38" fill="#FAF9F5"/>
+    <rect x="252" y="118" width="142" height="38" fill="#FAF9F5"/>
+    <rect x="266" y="80" width="126" height="38" fill="#FAF9F5"/>
+    <path d="M276 290 H340 M272 252 H330 M262 214 H350 M280 176 H336 M268 138 H344 M282 100 H330" stroke-width="2"/>
+    <!-- ant upright -->
+    <ellipse cx="160" cy="262" rx="30" ry="40" fill="#141413"/>
+    <ellipse cx="160" cy="200" rx="18" ry="22" fill="#141413"/>
+    <circle cx="160" cy="152" r="24" fill="#141413"/>
+    <circle cx="152" cy="148" r="5" fill="#FAF9F5" stroke="none"/>
+    <circle cx="170" cy="148" r="5" fill="#FAF9F5" stroke="none"/>
+    <path d="M150 130 C 140 104, 124 96, 110 100 M170 130 C 180 104, 196 96, 210 100"/>
+    <path d="M160 178 L152 188 L160 230 L168 188 Z" fill="#D97757" stroke-width="2.4"/>
+    <path d="M142 296 L132 310 M178 296 L188 310 M144 206 L112 226 L102 252 M176 206 L214 220 L246 214"/>
+  </g>
+</svg>

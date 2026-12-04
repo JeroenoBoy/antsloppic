@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none" role="img" aria-label="An ant with a clipboard calmly inspects a server rack that is giving off a small cloud of smoke.">
+  <rect width="480" height="360" fill="#D4A27F"/>
+  <g stroke="#141413" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 316 H440"/>
+    <!-- smoke -->
+    <path d="M276 112 C 254 112, 250 88, 270 82 C 266 60, 294 52, 306 66 C 316 48, 348 52, 350 74 C 372 70, 384 94, 366 104 C 372 116, 356 124, 344 116 C 334 128, 300 128, 296 114 C 290 118, 282 118, 276 112 Z" fill="#E3DACC"/>
+    <!-- rack -->
+    <rect x="262" y="130" width="110" height="186" rx="6" fill="#FAF9F5"/>
+    <path d="M276 160 H358 M276 192 H358 M276 224 H358 M276 256 H358 M276 288 H358"/>
+    <circle cx="282" cy="146" r="4" fill="#D97757" stroke="none"/>
+    <circle cx="282" cy="176" r="4" fill="#D97757" stroke="none"/>
+    <circle cx="282" cy="208" r="4" fill="#788C5D" stroke="none"/>
+    <!-- ant upright with clipboard -->
+    <ellipse cx="132" cy="272" rx="26" ry="36" fill="#141413"/>
+    <ellipse cx="132" cy="216" rx="15" ry="19" fill="#141413"/>
+    <circle cx="132" cy="174" r="21" fill="#141413"/>
+    <circle cx="140" cy="170" r="4.5" fill="#FAF9F5" stroke="none"/>
+    <path d="M124 156 C 116 132, 102 126, 92 130 M140 156 C 148 132, 162 126, 172 130"/>
+    <rect x="160" y="198" width="44" height="58" rx="3" fill="#FAF9F5" transform="rotate(-8 182 227)"/>
+    <path d="M170 214 H194 M171 226 H195 M172 238 H186" stroke-width="2.2"/>
+    <path d="M146 222 L168 236 M118 222 L100 246 L96 270"/>
+    <path d="M116 304 L108 316 M148 304 L156 316"/>
+  </g>
+</svg>
