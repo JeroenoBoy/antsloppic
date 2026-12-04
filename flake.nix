@@ -46,7 +46,7 @@
             text = ''
               port="''${1:-8000}"
               echo "Antsloppic on http://localhost:$port (Ctrl-C to stop)"
-              exec python3 -m http.server "$port" --bind 127.0.0.1 --directory ${self.packages.${pkgs.stdenv.hostPlatform.system}.default}
+              exec python3 ${./tools/serve.py} ${self.packages.${pkgs.stdenv.hostPlatform.system}.default} "$port"
             '';
           };
 
@@ -66,7 +66,7 @@
               perl tools/build.pl || echo "Build failed; fix the error and save to rebuild." >&2
               mkdir -p dist
 
-              python3 -m http.server "$port" --bind 127.0.0.1 --directory dist 2>/dev/null &
+              python3 tools/serve.py dist "$port" &
               server=$!
               trap 'kill "$server" 2>/dev/null' EXIT INT TERM
 
@@ -134,7 +134,7 @@
         default = pkgs.mkShell {
           packages = [ pkgs.perl pkgs.python3 ];
           shellHook = ''
-            echo "Build: perl tools/build.pl    Serve: python3 -m http.server -d dist"
+            echo "Build: perl tools/build.pl    Serve: python3 tools/serve.py"
           '';
         };
       });

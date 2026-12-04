@@ -49,8 +49,8 @@ Deadpan corporate. Calm, earnest lab prose describing absurd facts. Jokes target
 
 ## Blog
 
-- `blog.html`: a featured lead post (illustration tile beside the headline), then ruled rows (date, category, title and excerpt), filterable by category chips and deep-linkable as `blog.html#<category>`.
-- `blog/<slug>.html`: title, lede, then a meta line (category · date · author). The optional illustration tile sits beside the header. The body is serif prose at 68ch with clay list markers, ruled sans tables, and three related posts on a paper band at the end.
+- `/blog/`: a featured lead post (illustration tile beside the headline), then ruled rows (date, category, title and excerpt), filterable by category chips and deep-linkable as `/blog/#<category>`.
+- `/blog/<slug>/`: title, lede, then a meta line (category · date · author). The optional illustration tile sits beside the header. The body is serif prose at 68ch with clay list markers, ruled sans tables, and three related posts on a paper band at the end.
 
 ## Source and build
 

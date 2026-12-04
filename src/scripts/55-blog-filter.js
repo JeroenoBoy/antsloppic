@@ -1,4 +1,4 @@
-/* Blog: category filter (deep-linkable as blog.html#<category>) */
+/* Blog: category filter (deep-linkable as /blog/#<category>) */
 (() => {
   const list = document.querySelector(".blog-list");
   if (!list) return;

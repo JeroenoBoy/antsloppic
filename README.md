@@ -8,7 +8,7 @@ The sovereign cloud for everything, everywhere, under everyone. A satirical stat
 perl tools/build.pl
 ```
 
-This writes the finished site to `dist/`; open `dist/index.html`. Only core Perl is needed. `dist/` is not committed; rebuild after a checkout or a change.
+This writes the finished site to `dist/`. Only core Perl is needed. Links are root-absolute, so view it through a server: `python3 tools/serve.py` (serves `dist/` on http://localhost:8000 with the same redirects and 404 page as production) or `nix run .#dev`. `dist/` is not committed; rebuild after a checkout or a change.
 
 With Nix:
 
@@ -25,14 +25,15 @@ nix run .#og         # re-render social preview cards and icons (Linux; needs Ch
 
 ```
 src/
-  pages/        one file per top-level page  -> dist/<name>.html
-  posts/        one file per blog post       -> dist/blog/<slug>.html
+  pages/        one file per top-level page  -> /<name>/
+  posts/        one file per blog post       -> /blog/<slug>/
   templates/    layout.html, post.html, partials/ (header, footer, list rows…)
   styles/       CSS, concatenated in filename order -> dist/assets/site.css
   scripts/      JS, one feature per file, in filename order -> dist/assets/site.js
   assets/       fonts, logo, illustrations, og/ cards, icons/, copied as is -> dist/assets/
 tools/build.pl  the builder
 tools/og.pl     renders src/assets/og/*.png and icons/*.png with headless Chromium
+tools/serve.py  local server that behaves like production (redirects, 404)
 PRODUCT.md      what this is, who it's for, tone rules
 DESIGN.md       tokens, type, components, motion
 AGENTS.md       working notes for coding agents
@@ -54,6 +55,10 @@ Create `src/posts/<slug>.html`:
 
 `TILE` is optional. Rebuild, then run `nix run .#og` (or `perl tools/og.pl`) to give the post its own preview card; until then it uses the default card. The post shows up on the blog index, in the category filter and in related links on its own.
 
+## URLs
+
+Pages are published as folders, so URLs have no `.html`: `/`, `/products/`, `/blog/`, `/blog/firewalls/`. In sources, keep linking to source files (`products.html`, `blog/firewalls.html`); the build rewrites them. `/index`, `/index.html` and the old `.html` addresses redirect to the clean URL: through `dist/_redirects` on Netlify and Cloudflare Pages, and through a small script on the 404 page everywhere else.
+
 ## SEO
 
 The domain is set once, as `$SITE` in `tools/build.pl` (`https://antsloppic.com`). Every build writes:
@@ -61,7 +66,7 @@ The domain is set once, as `$SITE` in `tools/build.pl` (`https://antsloppic.com`
 - a canonical URL, robots meta, Open Graph and Twitter card tags on every page
 - JSON-LD: Organization and WebSite everywhere, BreadcrumbList on inner pages, BlogPosting on posts, Blog on the blog index, FAQPage on pricing (read from its `<details>` FAQ)
 - `sitemap.xml`, `robots.txt`, `feed.xml` (RSS with full post content) and `site.webmanifest`
-- `404.html`, marked `noindex`, with root-absolute links so it works at any path
+- `404.html`, marked `noindex`; all links are root-absolute, so it works at any path
 
 Preview cards live in `src/assets/og/` (1200×630, one per post plus `default.png`) and app icons in `src/assets/icons/`. They are committed, because the normal build has no browser.
 

@@ -23,18 +23,19 @@ That is the only command. It needs only core Perl: there is no package manager, 
 - a missing canonical link
 - a duplicate title or description
 
-It warns about title and description lengths; keep warnings at zero. To check a change, rebuild and open `dist/<page>.html` in a browser. `dist/` is gitignored; never edit it by hand.
+It warns about title and description lengths; keep warnings at zero. To check a change, run `nix run .#dev` (or rebuild and `python3 tools/serve.py`) and open the page; links are root-absolute, so opening the files directly from disk does not work. `dist/` is gitignored; never edit it by hand.
 
 ## Architecture
 
 - `src/templates/layout.html` wraps every page. `{{KEY}}` inserts a value, and `{{> name}}` inserts `src/templates/partials/<name>.html`. The partials are the header, footer, arrow icon, illustration tile, blog rows, chips and related links. An unknown key fails the build.
-- `src/pages/<name>.html` becomes `dist/<name>.html`. Meta lines at the top set `TITLE`, `DESC`, and an optional `CUR`. They must be shaped exactly `<!--KEY: value-->`, one per line. `CUR` names the nav item that gets `aria-current` and must be one of `products regions pricing policy blog`. `pages/blog.html` also contains `{{BLOG_LEAD}}`, `{{BLOG_CHIPS}}` and `{{BLOG_ROWS}}`, which are generated from the posts.
-- `src/posts/<slug>.html` becomes `dist/blog/<slug>.html` through `src/templates/post.html`.
+- `src/pages/<name>.html` becomes `dist/<name>/index.html`, served at `/<name>/`. `index.html` becomes `/` and `404.html` stays `dist/404.html`. Meta lines at the top set `TITLE`, `DESC`, and an optional `CUR`. They must be shaped exactly `<!--KEY: value-->`, one per line. `CUR` names the nav item that gets `aria-current` and must be one of `products regions pricing policy blog`. `pages/blog.html` also contains `{{BLOG_LEAD}}`, `{{BLOG_CHIPS}}` and `{{BLOG_ROWS}}`, which are generated from the posts.
+- `src/posts/<slug>.html` becomes `dist/blog/<slug>/index.html`, served at `/blog/<slug>/`, through `src/templates/post.html`.
   - Posts need `TITLE`, `CAT`, `DATE` (YYYY-MM-DD), `AUTHOR` and `LEDE`. `TILE` is optional, written as `src|colour|alt`, where colour is a tile class such as `olive`, `sky` or `clay`.
   - Each post gets three related posts: the next ones by date, wrapping around.
-  - Category chips come from the `CAT` values, slugified for `blog.html#<category>` deep links.
+  - Category chips come from the `CAT` values, slugified for `/blog/#<category>` deep links.
   - Adding a post means adding one file.
-- **Write every URL relative to the site root**, even inside posts: `products.html`, `assets/ill/x.svg`, `blog/<slug>.html`. The builder adds the `../` prefix for pages in `dist/blog/`.
+- **URLs have no `.html`.** In sources, link to the source file relative to the site root, even inside posts: `products.html`, `blog/<slug>.html`, `index.html`, `assets/ill/x.svg`. The build rewrites every internal `href`/`src` to its root-absolute public URL (`/products/`, `/blog/<slug>/`, `/`, `/assets/...`), and the checks fail on any internal link that is relative, ends in `.html` or points nowhere. Canonicals, sitemap, feed and JSON-LD use the same clean URLs (`url_for()` / `clean_path()`).
+- `/index`, `/index.html` and every old `.html` URL redirect (301) to the clean URL via `dist/_redirects` (Netlify, Cloudflare Pages). On other hosts `src/scripts/05-clean-urls.js` does the same from the 404 page (`.not-found` marker) and tidies `/index.html` in the address bar. `tools/serve.py` serves `dist/` with the same redirects and 404 page as production; `nix run` and `nix run .#dev` use it.
 - Meta values are inserted mostly unescaped, so write them as HTML-safe text. Only `DESC` and tile alt text are escaped.
 - `src/styles/*.css` are concatenated in filename order into `assets/site.css`:
   - `0x`: fonts
@@ -44,7 +45,7 @@ It warns about title and description lengths; keep warnings at zero. To check a 
   - `5x`: one file per page
 - `src/scripts/*.js` are concatenated the same way into `assets/site.js`. Each file is one self-contained IIFE for one feature, and it stops early when its page's elements are absent. `20-order.js` is the rickroll.
 - `src/assets/` (fonts, `ant.svg`, `ill/*.svg`, `og/*.png`, `icons/*.png`) is copied to `dist/assets/` unchanged. The build then **fingerprints every asset** (`site.css` -> `site.<10-hex content hash>.css`) and rewrites references in HTML, CSS, `feed.xml`, `sitemap.xml` and `site.webmanifest`. In sources, always write the plain name (`assets/ill/x.svg`). Do not build asset URLs in JS at runtime; the rewrite cannot see them. `dist/_headers` marks `/assets/*` immutable for Netlify and Cloudflare Pages; other hosts need the same rule in their own config.
-- **SEO is generated, not hand-written.** The `{{SEO}}` slot in `layout.html` receives the canonical link, robots meta, Open Graph/Twitter tags and a JSON-LD `@graph` from `seo()` in `tools/build.pl`, which also writes `sitemap.xml`, `robots.txt`, `feed.xml` and `site.webmanifest`. The domain is `$SITE`. Pages with `<!--NOINDEX: 1-->` (only `404.html`) are left out of the sitemap and get root-absolute links. The pricing FAQPage schema is read from its `<details><summary>` markup, so keep that shape.
+- **SEO is generated, not hand-written.** The `{{SEO}}` slot in `layout.html` receives the canonical link, robots meta, Open Graph/Twitter tags and a JSON-LD `@graph` from `seo()` in `tools/build.pl`, which also writes `sitemap.xml`, `robots.txt`, `feed.xml` and `site.webmanifest`. The domain is `$SITE`. Pages with `<!--NOINDEX: 1-->` (only `404.html`) are left out of the sitemap and get no canonical or `og:url`. The pricing FAQPage schema is read from its `<details><summary>` markup, so keep that shape.
 - Preview cards (`src/assets/og/<slug>.png`, `default.png`) and icons are rendered by `tools/og.pl` with headless Chromium (`nix run .#og`) and committed. Re-run it after adding a post or changing a post title or tile. A post without a card falls back to `default.png`.
 
 ## Rules that are easy to break

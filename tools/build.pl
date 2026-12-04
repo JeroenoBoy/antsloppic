@@ -3,8 +3,8 @@
 #
 #   perl tools/build.pl          build src/ into dist/
 #
-# src/pages/<name>.html     -> dist/<name>.html
-# src/posts/<slug>.html     -> dist/blog/<slug>.html   (+ lists on dist/blog.html)
+# src/pages/<name>.html     -> dist/<name>/index.html   (URL /<name>/; index -> /, 404 -> 404.html)
+# src/posts/<slug>.html     -> dist/blog/<slug>/index.html   (URL /blog/<slug>/; listed on /blog/)
 # src/styles/*.css          -> dist/assets/site.css    (concatenated in filename order)
 # src/scripts/*.js          -> dist/assets/site.js     (concatenated in filename order)
 # src/assets/**             -> dist/assets/**          (copied as is)
@@ -85,11 +85,21 @@ sub orders {
   return $html;
 }
 
-# Prefix root-relative URLs for pages that live in a subfolder.
-sub rebase {
-  my ($html, $prefix) = @_;
-  return $html unless $prefix;
-  $html =~ s{\b(href|src)="(?![a-z][a-z0-9+.-]*:|#|/)([^"]*)"}{$1="$prefix$2"}g;
+# ---------- URLs ----------
+# Sources link to site files relative to the root: products.html, blog/x.html,
+# assets/ill/x.svg. Pages are published as folders, so public URLs have no .html:
+#   index.html -> /    products.html -> /products/    blog/x.html -> /blog/x/
+# Every internal href/src becomes root-absolute, which works at any depth.
+sub clean_path {
+  my $p = shift =~ s{^/}{}r;
+  return "/$p" unless $p =~ s/\.html$//;
+  $p =~ s{(?:^|/)index$}{};
+  return $p eq '' ? '/' : "/$p/";
+}
+sub out_file { my $c = clean_path(shift); $c eq '/' ? 'index.html' : substr($c, 1) . 'index.html' }
+sub links {
+  my ($html, $origin) = @_;   # $origin: '' in pages, the site URL in the feed
+  $html =~ s{\b(href|src)="(?![a-z][a-z0-9+.-]*:|#)([^"#?]+)([^"]*)"}{$1="$origin@{[clean_path($2)]}$3"}g;
   return $html;
 }
 
@@ -102,7 +112,7 @@ my $LOCALE  = 'en_GB';
 my $json    = JSON::PP->new->canonical;
 my @sitemap;   # [path, lastmod]
 
-sub url_for { my $path = shift; $path eq 'index.html' ? "$SITE/" : "$SITE/$path" }
+sub url_for { $SITE . clean_path(shift) }
 sub og_image {
   my $slug = shift;
   return $slug && -f "$SRC/assets/og/$slug.png" ? "$SITE/assets/og/$slug.png" : "$SITE/assets/og/default.png";
@@ -132,7 +142,7 @@ sub seo {
     push @sitemap, [$o{path}, $o{modified}];
   }
   my @og = (['og:site_name', $NAME], ['og:locale', $LOCALE], ['og:type', $o{type} // 'website'],
-            ['og:title', $title], ['og:description', $desc], ['og:url', $url],
+            ['og:title', $title], ['og:description', $desc], ($o{noindex} ? () : ['og:url', $url]),
             ['og:image', $image], ['og:image:width', 1200], ['og:image:height', 630], ['og:image:alt', $alt]);
   push @og, ['article:published_time', "$o{published}T09:00:00Z"], ['article:modified_time', "$o{published}T09:00:00Z"],
             ['article:section', $o{section}] if $o{published};
@@ -176,7 +186,7 @@ sub page {
   my %v = (TITLE => $m->{TITLE}, DESC => esc($m->{DESC}), CONTENT => $content,
            SEO => seo(%o, title => $m->{TITLE}, desc => $m->{DESC}, noindex => $m->{NOINDEX}));
   $v{"CUR_$_"} = $m->{CUR} eq $_ ? ' aria-current="page"' : '' for @NAV;
-  return rebase(orders(render($layout, \%v, $where)), $o{prefix} // '');
+  return links(orders(render($layout, \%v, $where)), '');
 }
 
 # ---------- clean ----------
@@ -233,16 +243,17 @@ for my $i (0 .. $#posts) {
     url => $url, mainEntityOfPage => { '@id' => "$url#webpage" }, image => og_image($p->{SLUG}),
     datePublished => "$p->{DATE}T09:00:00Z", dateModified => "$p->{DATE}T09:00:00Z",
     author => { '@type' => 'Organization', name => plain($p->{AUTHOR}), url => "$SITE/" },
-    publisher => { '@id' => "$SITE/#organization" }, isPartOf => { '@id' => "$SITE/blog.html#blog" },
+    publisher => { '@id' => "$SITE/#organization" }, isPartOf => { '@id' => url_for('blog.html') . '#blog' },
     articleSection => $p->{CAT}, wordCount => $words, inLanguage => 'en',
   };
-  spew("$OUT/$p->{HREF}", page({ TITLE => length(plain($p->{TITLE})) > 50 ? $p->{TITLE} : "$p->{TITLE} \\ $NAME", DESC => $p->{LEDE}, CUR => 'blog' }, $content, "posts/$p->{SLUG}",
-    prefix => '../', path => $p->{HREF}, type => 'article', image => og_image($p->{SLUG}), published => $p->{DATE},
+  spew("$OUT/" . out_file($p->{HREF}), page({ TITLE => length(plain($p->{TITLE})) > 50 ? $p->{TITLE} : "$p->{TITLE} \\ $NAME", DESC => $p->{LEDE}, CUR => 'blog' }, $content, "posts/$p->{SLUG}",
+    path => $p->{HREF}, type => 'article', image => og_image($p->{SLUG}), published => $p->{DATE},
     modified => $p->{DATE}, section => $p->{CAT}, schema => [$article],
     crumbs => [['Home', 'index.html'], ['Blog', 'blog.html'], [plain($p->{TITLE}), $p->{HREF}]]));
 }
 
 # ---------- pages ----------
+my @redirects = (['/index', '/'], ['/index.html', '/']);   # old .html URLs -> clean URLs
 my %seen; my @cats = sort grep { !$seen{$_}++ } map { $_->{CAT} } @posts;
 my %blog = (
   BLOG_LEAD  => @posts ? render('{{> blog-lead}}', { %{$posts[0]}, ART => tile($posts[0], 'blog-lead__art') }, 'blog lead') : '',
@@ -267,14 +278,16 @@ for my $file (sort glob "$SRC/pages/*.html") {
       description => plain($m->{DESC}), publisher => { '@id' => "$SITE/#organization" }, inLanguage => 'en',
       blogPost => [ map { { '@id' => url_for($_->{HREF}) . '#article' } } @posts ] };
   }
-  $o{prefix} = '/' if $m->{NOINDEX};   # error pages are served at any depth
-  spew("$OUT/$path", page($m, $content, "pages/$name", %o));
+  # Error pages keep their file name: hosts look for /404.html.
+  spew("$OUT/" . ($m->{NOINDEX} ? $path : out_file($path)), page($m, $content, "pages/$name", %o));
+  push @redirects, ["/$path", clean_path($path)] unless $m->{NOINDEX} || $name eq 'index';
 }
+push @redirects, map { ["/$_->{HREF}", clean_path($_->{HREF})] } @posts;
 
 # ---------- sitemap, robots, feed, manifest ----------
 spew("$OUT/sitemap.xml", join '', qq{<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n},
   (map { "  <url><loc>" . url_for($_->[0]) . "</loc>" . ($_->[1] ? "<lastmod>$_->[1]</lastmod>" : '') . "</url>\n" }
-   sort { ($a->[0] ne 'index.html') <=> ($b->[0] ne 'index.html') || $a->[0] cmp $b->[0] } @sitemap),
+   sort { clean_path($a->[0]) cmp clean_path($b->[0]) } @sitemap),
   "</urlset>\n");
 
 spew("$OUT/robots.txt", <<"TXT");
@@ -294,7 +307,7 @@ sub rfc822 {
 sub xml { my $s = shift // ''; $s =~ s/&/&amp;/g; $s =~ s/</&lt;/g; $s =~ s/>/&gt;/g; $s }
 my $items = join '', map {
   my $u = url_for($_->{HREF});
-  my $body = rebase($_->{BODY}, "$SITE/") =~ s/]]>/]]&gt;/gr;
+  my $body = links($_->{BODY}, $SITE) =~ s/]]>/]]&gt;/gr;
   "  <item>\n    <title>" . xml(plain($_->{TITLE})) . "</title>\n    <link>$u</link>\n    <guid isPermaLink=\"true\">$u</guid>\n"
   . "    <pubDate>" . rfc822($_->{DATE}) . "</pubDate>\n    <category>" . xml($_->{CAT}) . "</category>\n"
   . "    <dc:creator>" . xml(plain($_->{AUTHOR})) . "</dc:creator>\n"
@@ -305,11 +318,11 @@ spew("$OUT/feed.xml", <<"XML");
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
 <channel>
   <title>$NAME blog</title>
-  <link>$SITE/blog.html</link>
+  <link>@{[url_for("blog.html")]}</link>
   <atom:link href="$SITE/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Announcements, research, policy and postmortems from $NAME, published simultaneously in six jurisdictions.</description>
   <language>en</language>
-  <image><url>$SITE/assets/icons/icon-192.png</url><title>$NAME blog</title><link>$SITE/blog.html</link></image>
+  <image><url>$SITE/assets/icons/icon-192.png</url><title>$NAME blog</title><link>@{[url_for("blog.html")]}</link></image>
 @{[ @posts ? "  <lastBuildDate>" . rfc822($posts[0]{DATE}) . "</lastBuildDate>\n" : '' ]}$items</channel>
 </rss>
 XML
@@ -365,6 +378,11 @@ spew("$OUT/_headers", <<'TXT');
   Cache-Control: public, max-age=31536000, immutable
 TXT
 
+spew("$OUT/_redirects", join '', "# Redirects for hosts that read a _redirects file (Netlify, Cloudflare Pages).\n",
+  "# /index goes home; old .html URLs go to their clean URLs. Other hosts get the\n",
+  "# same result from the fallback in src/scripts/05-clean-urls.js.\n",
+  map { "$_->[0] $_->[1] 301\n" } @redirects);
+
 # ---------- checks ----------
 my (@err, @warn, $n, %title_of, %desc_of);
 find({ no_chdir => 1, wanted => sub {
@@ -385,15 +403,17 @@ find({ no_chdir => 1, wanted => sub {
     push @warn, "$rel: description is " . length($d) . " characters; aim for 70-160" if length $d > 165 || length $d < 70;
     push @err, "$rel: no canonical link" unless $html =~ /<link rel="canonical"/;
   }
-  while ($html =~ m{"\Q$SITE\E/([^"#?]+)"}g) {
-    push @err, "$rel: absolute URL to missing file /$1" unless -e "$OUT/$1";
+  # Links: internal URLs are root-absolute and clean; a folder URL needs its index.html.
+  my $exists = sub { my $p = shift; $p .= 'index.html' if $p =~ m{/$}; -e "$OUT$p" };
+  while ($html =~ m{"\Q$SITE\E(/[^"#?]*)"}g) {
+    push @err, "$rel: absolute URL to missing page or file $1" unless $exists->($1);
   }
-
   while ($html =~ m{\b(?:href|src)="([^"#?]*)[^"]*"}g) {
     my $url = $1;
     next if $url eq '' || $url =~ m{^[a-z][a-z0-9+.-]*:}i;
-    my $target = abs_path(dirname($file) . "/$url");
-    push @err, "$rel: broken link $url" unless $target && -e $target;
+    push @err, "$rel: internal link $url should be root-absolute" unless $url =~ m{^/};
+    push @err, "$rel: link $url still ends in .html" if $url =~ /\.html$/;
+    push @err, "$rel: broken link $url" unless $exists->($url);
   }
   while ($html =~ m{(<a\b[^>]*\Q$FULFILMENT\E[^>]*>)}g) {
     push @err, "$rel: fulfilment link without data-order: $1" unless $1 =~ /data-order=/;
