@@ -41,7 +41,7 @@ Strategy: restrained. Neutrals carry the page, and clay owns whole regions twice
 
 ## Motion
 
-One authored moment per page at most: the Clod console's reply staggers in (blur, rise, fade) on home. Region panels fade in on switch. Everything respects `prefers-reduced-motion`.
+One authored moment per page at most: the Clod console's reply staggers in (blur, rise, fade) on home. Region panels fade in on switch. Between pages, a cross-document View Transition fades the old page out (140ms) and the new one in with a 10px rise (320ms, `--ease-out`). The header stays still, and a post's illustration tile morphs between the blog lead and the post header. CSS, in `src/styles/21-page-transitions.css`. Browsers without cross-document view transitions (Firefox, older Safari) get a fallback with the same timing: an inline head script sets `.vt-fallback` before first paint, the page content fades in on load, and `src/scripts/06-page-transitions.js` fades it out before following an internal link. The header stays still; only the illustration morph is Chrome/Safari-only. Everything respects `prefers-reduced-motion`.
 
 ## Voice
 

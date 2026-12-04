@@ -1,0 +1,33 @@
+/* Page transitions: cross-document View Transitions, CSS only.
+   Pages fade through with a short rise; the header stays in place; a post's
+   illustration grows from the blog's lead tile into the post header (both carry
+   view-transition-name: art-<slug>). Browsers without support load pages as before. */
+
+@view-transition { navigation: auto; }
+
+.site-header { view-transition-name: site-header; }
+
+::view-transition-old(root) { animation: page-out 140ms ease-in both; }
+::view-transition-new(root) { animation: page-in 320ms var(--ease-out) 60ms both; }
+
+/* The header crossfades only what changed (the current nav item). */
+::view-transition-group(site-header) { animation-duration: 200ms; }
+
+/* Shared illustration tiles morph position and size. */
+::view-transition-group(*) { animation-timing-function: var(--ease-out); }
+
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+
+/* Fallback for browsers without cross-document view transitions (Firefox, older
+   Safari). The inline script in layout.html sets .vt-fallback on <html> before
+   first paint; 06-page-transitions.js sets .is-leaving on link clicks. Same timing,
+   header stays put; the illustration morph needs the real API and is skipped. */
+.vt-fallback main,
+.vt-fallback .site-footer { animation: page-in 320ms var(--ease-out) 40ms backwards; }
+.vt-fallback.is-leaving main,
+.vt-fallback.is-leaving .site-footer { opacity: 0; transition: opacity 140ms ease-in; }

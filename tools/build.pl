@@ -224,7 +224,7 @@ sub tile {
   my ($p, $class) = @_;
   return '' unless $p->{TILE};
   my ($src, $colour, $alt) = split /\|/, $p->{TILE};
-  return render('{{> tile}}', { TILE_SRC => $src, TILE_COLOUR => $colour, TILE_ALT => esc($alt), TILE_CLASS => $class }, "posts/$p->{SLUG} tile");
+  return render('{{> tile}}', { TILE_SRC => $src, TILE_COLOUR => $colour, TILE_ALT => esc($alt), TILE_CLASS => $class, TILE_SLUG => $p->{SLUG} }, "posts/$p->{SLUG} tile");
 }
 
 my $post_tpl = slurp("$TPL/post.html");
