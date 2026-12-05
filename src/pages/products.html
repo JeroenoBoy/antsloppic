@@ -27,13 +27,16 @@
         <button type="button" class="chip" aria-pressed="false" data-cat="containers">Containers</button>
         <button type="button" class="chip" aria-pressed="false" data-cat="weather">Weather</button>
         <button type="button" class="chip" aria-pressed="false" data-cat="sovereignty">Sovereignty</button>
+        <button type="button" class="chip" aria-pressed="false" data-cat="security">Security</button>
+        <button type="button" class="chip" aria-pressed="false" data-cat="devtools">Developer tools</button>
+        <button type="button" class="chip" aria-pressed="false" data-cat="observability">Observability</button>
         <button type="button" class="chip" aria-pressed="false" data-cat="everything-else">Everything else</button>
       </div>
     </div>
   </div>
 
   <div class="wrap">
-    <p class="catalog__count" aria-live="polite"><span id="count">49</span> services shown. The other <span id="rest">1,363</span> are in a private preview so private we have not seen them either.</p>
+    <p class="catalog__count" aria-live="polite"><span id="count">{{SVC_COUNT}}</span> services shown. The other <span id="rest">{{SVC_REST}}</span> are in a private preview so private we have not seen them either.</p>
 
     <div class="cat-group" id="compute" data-group="compute">
       <h2 class="h3">Compute</h2>
@@ -45,6 +48,14 @@
         <li class="svc"><div><h3>Serverful</h3><p>Like serverless, except you get the server. It is delivered to your house.</p></div><span class="svc__price">€3,400 + shipping</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Serverful (one server, delivered)">Order</a></li>
         <li class="svc"><div><h3>Antsloppic Lambada</h3><p>Functions that only run while dancing. Cold starts are mostly about confidence.</p></div><span class="svc__price">€0.20 per step</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Antsloppic Lambada">Order</a></li>
         <li class="svc"><div><h3>Sovereign Spot Instances</h3><p>Spare capacity at 90% off. May be reclaimed by a sovereign at any time, for any reason, retroactively.</p></div><span class="svc__price">−90%</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Sovereign Spot Instance">Order</a></li>
+        <li class="svc"><div><h3>Burstable Instances</h3><p>Performance bursts exactly when you need it, then bursts into tears.</p></div><span class="svc__price">from €0.002/hr
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Burstable Instances">Order</a></li>
+        <li class="svc"><div><h3>Dedicated Hosts (Emotional)</h3><p>A physical server that is there for you. It will never share you with another tenant.</p></div><span class="svc__price">€2.10/hr
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Dedicated Hosts (Emotional)">Order</a></li>
+        <li class="svc"><div><h3>Hibernate-on-Demand</h3><p>Instances hibernate through the ru-cold-1 winter and resume in April, refreshed.</p></div><span class="svc__price">€0.01/hr, seasonal
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Hibernate-on-Demand">Order</a></li>
+        <li class="svc"><div><h3>Bare Metal, Very Bare</h3><p>No operating system, no rack, no case. A motherboard on a table, plugged in.</p></div><span class="svc__price">€0.60/hr
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Bare Metal, Very Bare">Order</a></li>
       </ul>
     </div>
 
@@ -56,6 +67,14 @@
         <li class="svc"><div><h3>Data Puddle, Lake &amp; Ocean</h3><p>Pick the body of water that matches your governance maturity. Most teams start with a puddle and stay there.</p></div><span class="svc__price">by the litre</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="A data body of water">Order</a></li>
         <li class="svc"><div><h3>Backups of Backups</h3><p>We back up your backups, then back up that. Restores are on the roadmap.</p></div><span class="svc__price">€0.05/GB, recursively</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Backups of Backups">Order</a></li>
         <li class="svc"><div><h3>Floppy-as-a-Service</h3><p>1.44 MB of highly available storage. Sovereign by default: nobody can read it.</p></div><span class="svc__price">€9/disk</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="A floppy disk, as a service">Order</a></li>
+        <li class="svc"><div><h3>Write-Only Storage</h3><p>Maximum durability, zero retrieval. Compliance teams describe it as restful.</p></div><span class="svc__price">€0.001/GB
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Write-Only Storage">Order</a></li>
+        <li class="svc"><div><h3>Cold Storage, Hot Takes</h3><p>An archive tier that leaves a comment on every file you upload.</p></div><span class="svc__price">€0.004/GB
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Cold Storage, Hot Takes">Order</a></li>
+        <li class="svc"><div><h3>Region on a USB Stick</h3><p>A complete sovereign region, mailed to you. Plugging it in counts as declaring independence.</p></div><span class="svc__price">€29/region
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Region on a USB Stick">Order</a></li>
+        <li class="svc"><div><h3>Infinite Scroll Storage</h3><p>Store an endless feed. Nobody reaches the bottom, so nobody notices it is empty.</p></div><span class="svc__price">€0.01/scroll
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Infinite Scroll Storage">Order</a></li>
       </ul>
     </div>
 
@@ -66,6 +85,14 @@
         <li class="svc"><div><h3>PostgreSlop</h3><p>Postgres, except instead of writing queries we ask it nicely.</p></div><span class="svc__price">from €0.11/hr</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="PostgreSlop">Order</a></li>
         <li class="svc"><div><h3>Eventually Consistent DB</h3><p>Multi-planet replication. Writes to Mars are consistent eventually; eventually is currently 2029.</p></div><span class="svc__price">from €2/hr</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Eventually Consistent DB">Order</a></li>
         <li class="svc"><div><h3>Excel, Enterprise Edition</h3><p>The database your finance team already uses. Now with a 99.9% SLA on merged cells.</p></div><span class="svc__price">€40/seat</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Excel, Enterprise Edition">Order</a></li>
+        <li class="svc"><div><h3>NoSQL, No Problem</h3><p>Schemaless, constraintless and consequence-free, right up until the migration.</p></div><span class="svc__price">from €0.08/hr
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="NoSQL, No Problem">Order</a></li>
+        <li class="svc"><div><h3>Consensus Spreadsheet</h3><p>Every cell edit needs agreement from all six regions. A SUM takes about a quarter.</p></div><span class="svc__price">€900/cell
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Consensus Spreadsheet">Order</a></li>
+        <li class="svc"><div><h3>Retroactive Time Series</h3><p>Writes data points into the past, for quarters that should have gone better.</p></div><span class="svc__price">€0.12/point
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Retroactive Time Series">Order</a></li>
+        <li class="svc"><div><h3>Graph DB, Org Chart Edition</h3><p>Models who reports to whom. Query time grows with every reorganisation.</p></div><span class="svc__price">€0.40/node
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Graph DB, Org Chart Edition">Order</a></li>
       </ul>
     </div>
 
@@ -77,7 +104,17 @@
         <li class="svc"><div><h3>Sovereign Load Balancer</h3><p>Distributes your traffic evenly between six governments.</p></div><span class="svc__price">€0.025/hr</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Sovereign Load Balancer">Order</a></li>
         <li class="svc"><div><h3>Antsloppic DNS</h3><p>It was DNS. It is always DNS. Now it is our DNS.</p></div><span class="svc__price">€0.50/zone</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Antsloppic DNS">Order</a></li>
         <li class="svc"><div><h3>VPN to Anywhere</h3><p>Connect securely from anywhere to anywhere. Except out of kp-juche-1.</p></div><span class="svc__price">€5/mo</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="VPN to Anywhere">Order</a></li>
-        <li class="svc"><div><h3>Pigeon Direct Connect</h3><p>Dedicated private links for air-gapped sovereign workloads. Bring your own seed.</p></div><span class="svc__price">€12/bird</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Pigeon Direct Connect">Order</a></li>
+        <li class="svc"><div><h3><a class="svc__ref" href="https://en.wikipedia.org/wiki/IP_over_Avian_Carriers">Pigeon Direct Connect</a></h3><p>Dedicated private links for air-gapped sovereign workloads, over IP over Avian Carriers (RFC 1149). Bring your own seed.</p></div><span class="svc__price">€12/bird</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Pigeon Direct Connect" data-order-log="ipoac" data-order-img="/assets/ipoac.png">Order</a></li>
+        <li class="svc"><div><h3>Zero Trust Network</h3><p>We trust nobody, including you. Especially you.</p></div><span class="svc__price">€8/user
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Zero Trust Network">Order</a></li>
+        <li class="svc"><div><h3>Private Link to the Moon</h3><p>Low-latency peering with a region we have not built yet. Latency is excellent so far.</p></div><span class="svc__price">€0, no traffic yet
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Private Link to the Moon">Order</a></li>
+        <li class="svc"><div><h3>Premium Egress</h3><p>Your data leaves faster, with a small wave. Coming in is free; leaving is the business model.</p></div><span class="svc__price">€0.09/GB, outbound
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Premium Egress">Order</a></li>
+        <li class="svc"><div><h3>Very Elastic IP</h3><p>A static IP address that stretches between regions as diplomatic conditions change.</p></div><span class="svc__price">€0.005/hr
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Very Elastic IP">Order</a></li>
+        <li class="svc"><div><h3>Anycast Anything</h3><p>Every request is routed to the nearest region, measured politically.</p></div><span class="svc__price">€0.01/request
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Anycast Anything">Order</a></li>
       </ul>
     </div>
 
@@ -89,6 +126,16 @@
         <li class="svc"><div><h3>Hallucination Hosting</h3><p>Store facts that were never true, with eleven nines of durability.</p></div><span class="svc__price">€0.03/fact</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Hallucination Hosting">Order</a></li>
         <li class="svc"><div><h3>VibeOps</h3><p>Deploy to production by describing how you would like it to feel.</p></div><span class="svc__price">priced by mood</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="VibeOps">Order</a></li>
         <li class="svc"><div><h3>You're Absolutely Right™</h3><p>A managed agreement layer. Sits in front of any API and confirms you are right.</p></div><span class="svc__price">€1/affirmation</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="You're Absolutely Right™">Order</a></li>
+        <li class="svc"><div><h3>Prompt Laundering</h3><p>Rewrites your prompt until the output is no longer anyone's fault.</p></div><span class="svc__price">€0.02/prompt
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Prompt Laundering">Order</a></li>
+        <li class="svc"><div><h3>Fine-Tuning, Vibes Only</h3><p>Train a model on your company's tone of voice. Results read like a quarterly all-hands.</p></div><span class="svc__price">€4,000/vibe
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Fine-Tuning, Vibes Only">Order</a></li>
+        <li class="svc"><div><h3>Context Window Extension</h3><p>Adds ten million tokens of context. The model still forgets the first one.</p></div><span class="svc__price">€0.50/M tokens
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Context Window Extension">Order</a></li>
+        <li class="svc"><div><h3>AGI (Preview)</h3><p>Artificial general intelligence, arriving next quarter, as it has every quarter.</p></div><span class="svc__price">join the waitlist
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="AGI (Preview)">Order</a></li>
+        <li class="svc"><div><h3>Agent Swarm</h3><p>A thousand autonomous agents that open pull requests against each other, forever.</p></div><span class="svc__price">€0.30/agent/hr
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Agent Swarm">Order</a></li>
       </ul>
     </div>
 
@@ -99,6 +146,14 @@
         <li class="svc"><div><h3>Kubernetes for Kubernetes</h3><p>Managed Kubernetes for managing your managed Kubernetes. It goes down further than you think.</p></div><span class="svc__price">€0.10/hr, squared</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Kubernetes for Kubernetes">Order</a></li>
         <li class="svc"><div><h3>Helm Charts (Nautical)</h3><p>Real navigational charts, laminated. We misread the ticket, and decided to commit.</p></div><span class="svc__price">€35/chart</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Helm Charts (Nautical)">Order</a></li>
         <li class="svc"><div><h3>Shipping Containers</h3><p>Forty-foot steel containers. Docker-compatible, in the sense that they fit on a dock.</p></div><span class="svc__price">€2,900 each</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="A shipping container">Order</a></li>
+        <li class="svc"><div><h3>Serverless Containers for Servers</h3><p>Containers that run your servers, which then run containers.</p></div><span class="svc__price">€0.04/hr
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Serverless Containers for Servers">Order</a></li>
+        <li class="svc"><div><h3>Docker in Docker in Docker</h3><p>Each layer adds a little more isolation and a little more confusion.</p></div><span class="svc__price">€0.01/layer
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Docker in Docker in Docker">Order</a></li>
+        <li class="svc"><div><h3>Notarised Container Registry</h3><p>Every image is signed by six notaries, one per region. Pulls take about a week.</p></div><span class="svc__price">€0.10/GB
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Notarised Container Registry">Order</a></li>
+        <li class="svc"><div><h3>Sidecar for your Sidecar</h3><p>A service mesh for your service mesh. Latency budget: yes.</p></div><span class="svc__price">€0.02/sidecar
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Sidecar for your Sidecar">Order</a></li>
       </ul>
     </div>
 
@@ -110,6 +165,16 @@
         <li class="svc"><div><h3>Fog Computing</h3><p>Computing that happens close to the ground, where nobody can see it.</p></div><span class="svc__price">€0.02/hr</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Fog Computing">Order</a></li>
         <li class="svc"><div><h3>Rain-as-a-Service</h3><p>Usage-based precipitation, billed per droplet. Reserved capacity available for weddings.</p></div><span class="svc__price">€0.000002/drop</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Rain-as-a-Service">Order</a></li>
         <li class="svc"><div><h3>Cloud Storage (Jar)</h3><p>We store your clouds. Bring them in a jar with the lid on.</p></div><span class="svc__price">€4/jar/mo</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Cloud Storage (Jar)">Order</a></li>
+        <li class="svc"><div><h3>Reserved Sunshine</h3><p>Book sun three years ahead at 60% off. Clouds may still occur; they are ours.</p></div><span class="svc__price">€12/day
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Reserved Sunshine">Order</a></li>
+        <li class="svc"><div><h3>Managed Wind Tunnel</h3><p>Gusts on demand, autoscaled by Beaufort number.</p></div><span class="svc__price">€3/gust
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Managed Wind Tunnel">Order</a></li>
+        <li class="svc"><div><h3>Rainbow Add-on</h3><p>A decorative arc after any Rain-as-a-Service job. Pot of gold sold separately.</p></div><span class="svc__price">€25/rainbow
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Rainbow Add-on">Order</a></li>
+        <li class="svc"><div><h3>Snow Day</h3><p>One guaranteed snow day per quarter. Delivered to ru-cold-1 at no extra cost, since it is already there.</p></div><span class="svc__price">€500/day
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Snow Day">Order</a></li>
+        <li class="svc"><div><h3>Lightning Functions</h3><p>Serverless execution powered by actual lightning. Extremely fast, never in the same place twice.</p></div><span class="svc__price">€1.21/gigawatt
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Lightning Functions">Order</a></li>
       </ul>
     </div>
 
@@ -121,6 +186,63 @@
         <li class="svc"><div><h3>Audit Log</h3><p>Records every action you take, then forwards it to whoever asks most firmly.</p></div><span class="svc__price">free, for you</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Audit Log">Order</a></li>
         <li class="svc"><div><h3>Bring Your Own Key</h3><p>Fully customer-managed encryption. We will hold onto a copy for you, in each region.</p></div><span class="svc__price">€1/key/mo</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Bring Your Own Key">Order</a></li>
         <li class="svc"><div><h3>Data Embassy</h3><p>A small building in each region where your data enjoys diplomatic immunity. Mars building pending.</p></div><span class="svc__price">contact sales</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="A Data Embassy">Order</a></li>
+        <li class="svc"><div><h3>Jurisdiction Shopping</h3><p>Compare legal systems side by side and check out with the one that has the friendliest terms.</p></div><span class="svc__price">€19/jurisdiction
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Jurisdiction Shopping">Order</a></li>
+        <li class="svc"><div><h3>Regulatory Sandbox</h3><p>A sandbox where regulations do not apply yet. Bring your own bucket and spade.</p></div><span class="svc__price">€300/mo
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Regulatory Sandbox">Order</a></li>
+        <li class="svc"><div><h3>Cookie Banner Enterprise</h3><p>One consent banner per region, stacked. Accepting all of them takes about a minute.</p></div><span class="svc__price">€0.002/click
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Cookie Banner Enterprise">Order</a></li>
+        <li class="svc"><div><h3>Managed Right to be Forgotten</h3><p>We forget your data on request, in every region, eventually, and issue a receipt we also forget.</p></div><span class="svc__price">€5/request
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Managed Right to be Forgotten">Order</a></li>
+      </ul>
+    </div>
+
+    <div class="cat-group" id="security" data-group="security">
+      <h2 class="h3">Security &amp; identity</h2>
+      <ul class="svc-list">
+        <li class="svc"><div><h3>Identity and Access Management</h3><p>Decide who can access what, then find out who actually can.</p></div><span class="svc__price">free, then not
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Identity and Access Management">Order</a></li>
+        <li class="svc"><div><h3>Six-Factor Authentication</h3><p>One factor per region. The sixth is a password stored on Mars, 22 minutes away.</p></div><span class="svc__price">€2/user
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Six-Factor Authentication">Order</a></li>
+        <li class="svc"><div><h3>Secrets Manager</h3><p>Keeps your secrets, and shares them only when legally required, which varies by region.</p></div><span class="svc__price">€0.40/secret
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Secrets Manager">Order</a></li>
+        <li class="svc"><div><h3>DDoS Protection</h3><p>Shields you from floods of traffic. Floods of rain are a Weather product.</p></div><span class="svc__price">€3,000/mo
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="DDoS Protection">Order</a></li>
+        <li class="svc"><div><h3>Penetration Testing</h3><p>Certified testers try to break in, and we file the findings next to the ones from the auditors.</p></div><span class="svc__price">€9,000/test
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Penetration Testing">Order</a></li>
+        <li class="svc"><div><h3>CloudStrike</h3><p>Kernel-level endpoint protection with automatic Friday updates. Stops every threat by stopping every machine; includes a €10 lunch voucher.</p></div><span class="svc__price">€15/endpoint</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="CloudStrike">Order</a></li>
+      </ul>
+    </div>
+
+    <div class="cat-group" id="devtools" data-group="devtools">
+      <h2 class="h3">Developer tools</h2>
+      <ul class="svc-list">
+        <li class="svc"><div><h3>Antsloppic CLI</h3><p>One command-line tool with 1,412 subcommands, three of which are documented.</p></div><span class="svc__price">free
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Antsloppic CLI">Order</a></li>
+        <li class="svc"><div><h3>Infrastructure as Prose</h3><p>Describe your architecture in a short essay. Clod deploys a reasonable interpretation.</p></div><span class="svc__price">€0.10/sentence
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Infrastructure as Prose">Order</a></li>
+        <li class="svc"><div><h3>CI/CD/CI</h3><p>Continuous integration, continuous delivery, then integration again to be sure.</p></div><span class="svc__price">€0.008/min
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="CI/CD/CI">Order</a></li>
+        <li class="svc"><div><h3>Strict YAML Linter</h3><p>Rejects all YAML. We have found this prevents most outages.</p></div><span class="svc__price">€4/mo
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Strict YAML Linter">Order</a></li>
+        <li class="svc"><div><h3>Staging (Production)</h3><p>A staging environment that is also production. Saves time and money on testing.</p></div><span class="svc__price">€0
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Staging (Production)">Order</a></li>
+      </ul>
+    </div>
+
+    <div class="cat-group" id="observability" data-group="observability">
+      <h2 class="h3">Observability</h2>
+      <ul class="svc-list">
+        <li class="svc"><div><h3>Logs</h3><p>Every line your application has ever printed, searchable in under a business day.</p></div><span class="svc__price">€0.50/GB
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Logs">Order</a></li>
+        <li class="svc"><div><h3>Vanity Metrics</h3><p>Dashboards whose numbers only go up. Hover for the real ones, at extra cost.</p></div><span class="svc__price">€15/dashboard
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Vanity Metrics">Order</a></li>
+        <li class="svc"><div><h3>Distributed Tracing</h3><p>Follow a single request through 214 microservices and six jurisdictions. Bring snacks.</p></div><span class="svc__price">€2/trace
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Distributed Tracing">Order</a></li>
+        <li class="svc"><div><h3>Alerting</h3><p>Pages your on-call engineer at 03:00 local time in all six regions, consecutively.</p></div><span class="svc__price">€0.01/page
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Alerting">Order</a></li>
+        <li class="svc"><div><h3>Uptime Guarantee</h3><p>100% uptime, measured by us, in whichever region was up.</p></div><span class="svc__price">€49/mo
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Uptime Guarantee">Order</a></li>
       </ul>
     </div>
 
@@ -134,7 +256,17 @@
         <li class="svc"><div><h3>Every Blockchain</h3><p>We run all of them, mainly for the heat. ru-cold-1 has never been more comfortable.</p></div><span class="svc__price">€0.04/block</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Every Blockchain">Order</a></li>
         <li class="svc"><div><h3>Quantum</h3><p>Your workload is both running and not running until you look at the bill.</p></div><span class="svc__price">yes and no</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Quantum">Order</a></li>
         <li class="svc"><div><h3>Status Page</h3><p>A status page that is always green. That is the product.</p></div><span class="svc__price">€99/mo</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="An always-green Status Page">Order</a></li>
-        <li class="svc"><div><h3><a class="svc__sink" href="https://x.com/elonmusk/status/1585341984679469056">The Kitchen Sink</a></h3><p>Stainless steel, single basin, globally replicated. You asked for everything.</p></div><span class="svc__price">€240</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="The Kitchen Sink">Order</a></li>
+        <li class="svc"><div><h3><a class="svc__ref" href="https://x.com/elonmusk/status/1585341984679469056">The Kitchen Sink</a></h3><p>Stainless steel, single basin, globally replicated. You asked for everything.</p></div><span class="svc__price">€240</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="The Kitchen Sink">Order</a></li>
+        <li class="svc"><div><h3>Plant Hosting</h3><p>We water your plants while you are away. 99.95% hydration SLA, priced per leaf.</p></div><span class="svc__price">€0.10/leaf
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Plant Hosting">Order</a></li>
+        <li class="svc"><div><h3>Meeting Hosting</h3><p>We attend your meetings so you do not have to. Minutes by Slop-as-a-Service.</p></div><span class="svc__price">€8/meeting
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Meeting Hosting">Order</a></li>
+        <li class="svc"><div><h3>Sourdough Replication</h3><p>Your starter, replicated to six regions. The Mars copy has not risen.</p></div><span class="svc__price">€14/jar
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Sourdough Replication">Order</a></li>
+        <li class="svc"><div><h3>Party Hosting</h3><p>We host your party on our servers. Guests attend over SSH.</p></div><span class="svc__price">€200/party
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Party Hosting">Order</a></li>
+        <li class="svc"><div><h3>Grudge Storage</h3><p>Hold onto anything, forever, with point-in-time recall.</p></div><span class="svc__price">€1/grudge/mo
+</span><a class="btn btn--sm btn--ghost" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" data-order="Grudge Storage">Order</a></li>
       </ul>
     </div>
 

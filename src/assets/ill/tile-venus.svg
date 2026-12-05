@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none" role="img" aria-label="A balloon suspending a server rack above thick clouds while a small ant stands on a cloud holding an umbrella.">
+  <rect width="480" height="360" fill="#788C5D"/>
+  <g stroke="#141413" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- pale sun through haze -->
+    <circle cx="88" cy="72" r="24" fill="#EBDBBC"/>
+    <!-- balloon -->
+    <path d="M298 164 C 254 146, 236 108, 246 76 C 256 44, 286 34, 316 34 C 346 34, 376 44, 386 76 C 396 108, 378 146, 334 164 Z" fill="#FAF9F5"/>
+    <path d="M245 88 Q 316 74, 387 88 L 383 112 Q 316 98, 249 112 Z" fill="#D97757"/>
+    <path d="M316 34 C 296 76, 296 124, 306 164 M316 34 C 336 76, 336 124, 326 164" stroke-width="2.2"/>
+    <!-- suspension cables -->
+    <path d="M298 164 L290 202 M334 164 L342 202" stroke-width="2.2"/>
+    <!-- suspended server rack -->
+    <rect x="282" y="202" width="68" height="84" rx="5" fill="#E3DACC"/>
+    <path d="M294 222 H338 M294 240 H338 M294 258 H338 M294 274 H338" stroke-width="2.2"/>
+    <circle cx="300" cy="213" r="3" fill="#D97757" stroke="none"/>
+    <circle cx="310" cy="213" r="3" fill="#788C5D" stroke="none"/>
+    <!-- acid droplets -->
+    <path d="M118 148 L114 160 M154 134 L150 146 M188 152 L184 164 M218 136 L214 148" stroke-width="2.4"/>
+    <!-- thick cloud deck -->
+    <path d="M36 322 C 26 296, 54 276, 82 284 C 94 260, 134 256, 152 276 C 174 262, 208 268, 218 288 C 242 280, 266 298, 258 322 Z" fill="#FAF9F5"/>
+    <path d="M222 322 C 218 298, 244 282, 270 290 C 288 268, 332 266, 352 286 C 378 274, 412 284, 418 304 C 440 302, 448 314, 440 322 Z" fill="#EBDBBC"/>
+    <path d="M32 322 H448"/>
+    <!-- ant on cloud with umbrella -->
+    <path d="M110 212 C 118 182, 168 182, 176 212 Z" fill="#D97757"/>
+    <path d="M143 188 V250" stroke-width="2.4"/>
+    <ellipse cx="114" cy="264" rx="18" ry="12" fill="#141413"/>
+    <ellipse cx="136" cy="256" rx="10" ry="8" fill="#141413"/>
+    <circle cx="150" cy="242" r="10" fill="#141413"/>
+    <circle cx="154" cy="240" r="2.2" fill="#FAF9F5" stroke="none"/>
+    <path d="M154 233 C 158 224, 164 221, 170 223" stroke-width="2.2"/>
+    <path d="M138 254 L143 246 M106 274 L100 280 M120 274 L122 280 M134 264 L138 278"/>
+  </g>
+</svg>

@@ -46,10 +46,42 @@
 @keyframes spin { to { transform: rotate(360deg); } }
 .order-foot {
   margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line);
-  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 12px;
   font-size: 0.8125rem; color: var(--muted);
 }
+.order-foot [data-note] { flex: 1 1 200px; }
 .order-foot button {
   background: none; border: 0; padding: 6px 0; color: var(--ink-2); cursor: pointer;
   font: inherit; text-decoration: underline; text-underline-offset: 0.2em;
+}
+
+/* Pigeon Direct Connect: play the 2001 IPoAC ping log ("Package lost"), then show the picture. */
+.order-log { margin-top: 18px; }
+.order-log pre {
+  margin: 0; padding: 16px 18px; min-height: calc(11 * 1.6em + 32px);
+  background: var(--slate); color: #e8e6dc; border-radius: 10px;
+  font: 0.75rem/1.6 var(--mono); white-space: pre; overflow-x: auto;
+}
+.order-log__line { animation: log-in 0.25s var(--ease-out) both; }
+.order-log__line--cmd { color: #a19e94; }
+.order-log__line--loss { color: var(--clay); }
+@keyframes log-in { from { opacity: 0; } }
+.order-log__src { margin-top: 10px; font-size: 0.75rem; color: var(--muted); }
+.order-log__src a { color: inherit; }
+.order-dialog--log { width: min(600px, calc(100vw - 32px)); }
+
+.order-media { margin: 18px 0 0; animation: log-in 0.3s var(--ease-out) both; }
+.order-media img {
+  margin: 0 auto;
+  width: auto; max-width: 100%; height: auto; max-height: min(460px, 56vh);
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.order-media__cap { margin-top: 10px; font-size: 0.75rem; color: var(--muted); }
+.order-media__cap a { color: inherit; }
+@media (max-width: 520px) {
+  .order-inner { padding: 22px 20px 20px; }
+  .order-log pre { padding: 14px; min-height: calc(11 * 1.6em + 28px); }
+  .order-foot [data-note] { flex-basis: 100%; }
 }

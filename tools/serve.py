@@ -4,8 +4,9 @@
     python3 tools/serve.py [dir] [port]      (defaults: dist 8000)
 
 On top of Python's static file server it applies the 301 rules in <dir>/_redirects
-(/index -> /, old .html URLs -> clean URLs), redirects folders to their trailing
-slash, and answers missing paths with <dir>/404.html and status 404. Standard
+(/index -> /, .html and trailing-slash URLs -> clean URLs), serves /products from
+products.html like Cloudflare Pages, and answers missing paths with
+<dir>/404.html and status 404. Standard
 library only. Reads the directory fresh on every request, so rebuilds show up
 without a restart.
 """
@@ -38,17 +39,32 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         rule = redirects().get(url.path)
         if rule:
             target, status = rule
-            self.send_response(status)
-            self.send_header("Location", target + (f"?{url.query}" if url.query else ""))
-            self.send_header("Content-Length", "0")
-            self.end_headers()
-            return None
+            return self.redirect(target + (f"?{url.query}" if url.query else ""), status)
+        # Like Cloudflare Pages: /products is served from products.html, and
+        # /products/ redirects to /products when that file exists.
+        path = url.path
+        if path != "/" and path.endswith("/"):
+            bare = path.rstrip("/")
+            if os.path.isfile(self.translate_path(bare + ".html")):
+                return self.redirect(bare + (f"?{url.query}" if url.query else ""))
+        if path != "/" and "." not in path.rsplit("/", 1)[-1]:
+            page = self.translate_path(path + ".html")
+            if os.path.isfile(page):
+                self.path = path + ".html" + (f"?{url.query}" if url.query else "")
+                return super().send_head()
         fs = self.translate_path(self.path)
         if os.path.isdir(fs) and not os.path.exists(os.path.join(fs, "index.html")):
             fs = None  # no directory listings
         if fs is None or not os.path.exists(fs):
             return self.not_found()
         return super().send_head()
+
+    def redirect(self, location, status=301):
+        self.send_response(status)
+        self.send_header("Location", location)
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+        return None
 
     def not_found(self):
         page = os.path.join(root, "404.html")

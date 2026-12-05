@@ -25,8 +25,8 @@ nix run .#og         # re-render social preview cards and icons (Linux; needs Ch
 
 ```
 src/
-  pages/        one file per top-level page  -> /<name>/
-  posts/        one file per blog post       -> /blog/<slug>/
+  pages/        one file per top-level page  -> /<name>
+  posts/        one file per blog post       -> /blog/<slug>
   templates/    layout.html, post.html, partials/ (header, footer, list rows…)
   styles/       CSS, concatenated in filename order -> dist/assets/site.css
   scripts/      JS, one feature per file, in filename order -> dist/assets/site.js
@@ -57,7 +57,7 @@ Create `src/posts/<slug>.html`:
 
 ## URLs
 
-Pages are published as folders, so URLs have no `.html`: `/`, `/products/`, `/blog/`, `/blog/firewalls/`. In sources, keep linking to source files (`products.html`, `blog/firewalls.html`); the build rewrites them. `/index`, `/index.html` and the old `.html` addresses redirect to the clean URL: through `dist/_redirects` on Netlify and Cloudflare Pages, and through a small script on the 404 page everywhere else.
+URLs have no `.html` and no trailing slash: `/`, `/products`, `/blog`, `/blog/firewalls`. Pages are written as `dist/products.html`, `dist/blog/firewalls.html` and so on, which Cloudflare Pages serves at the clean address. In sources, keep linking to source files (`products.html`, `blog/firewalls.html`); the build rewrites them. `/index`, `/index.html`, `.html` addresses and trailing-slash addresses (`/products/`) redirect to the clean URL: through `dist/_redirects` on Netlify and Cloudflare Pages, and through a small script on the 404 page everywhere else.
 
 ## SEO
 

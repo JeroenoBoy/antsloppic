@@ -84,6 +84,6 @@
 .catalog__empty .actions { margin-top: 10px; }
 
 
-/* The one catalog title that links somewhere: the sink has sunk in. */
-.svc__sink { color: inherit; text-decoration: underline; text-decoration-color: var(--clay); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-.svc__sink:hover { text-decoration-thickness: 2px; }
+/* Catalog titles that link somewhere: the kitchen sink (let that sink in) and Pigeon Direct Connect (IPoAC). */
+.svc__ref { color: inherit; text-decoration: underline; text-decoration-color: var(--clay); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.svc__ref:hover { text-decoration-thickness: 2px; }

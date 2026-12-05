@@ -87,16 +87,19 @@ sub orders {
 
 # ---------- URLs ----------
 # Sources link to site files relative to the root: products.html, blog/x.html,
-# assets/ill/x.svg. Pages are published as folders, so public URLs have no .html:
-#   index.html -> /    products.html -> /products/    blog/x.html -> /blog/x/
+# assets/ill/x.svg. Public URLs have no .html and no trailing slash:
+#   index.html -> /    products.html -> /products    blog/x.html -> /blog/x
+# Pages are written as <path>.html (dist/products.html, dist/blog/x.html), which
+# Cloudflare Pages serves at the extensionless URL. dist/blog.html and the
+# dist/blog/ folder coexist; the folder has no index.html, so /blog is the page.
 # Every internal href/src becomes root-absolute, which works at any depth.
 sub clean_path {
   my $p = shift =~ s{^/}{}r;
   return "/$p" unless $p =~ s/\.html$//;
   $p =~ s{(?:^|/)index$}{};
-  return $p eq '' ? '/' : "/$p/";
+  return "/$p";
 }
-sub out_file { my $c = clean_path(shift); $c eq '/' ? 'index.html' : substr($c, 1) . 'index.html' }
+sub out_file { my $c = clean_path(shift); $c eq '/' ? 'index.html' : substr($c, 1) . '.html' }
 sub links {
   my ($html, $origin) = @_;   # $origin: '' in pages, the site URL in the feed
   $html =~ s{\b(href|src)="(?![a-z][a-z0-9+.-]*:|#)([^"#?]+)([^"]*)"}{$1="$origin@{[clean_path($2)]}$3"}g;
@@ -253,7 +256,9 @@ for my $i (0 .. $#posts) {
 }
 
 # ---------- pages ----------
-my @redirects = (['/index', '/'], ['/index.html', '/']);   # old .html URLs -> clean URLs
+my @redirects = (['/index', '/'], ['/index.html', '/']);
+# A page's .html address and its trailing-slash address both 301 to the clean URL.
+sub old_urls { my $c = clean_path(shift); (["$c.html", $c], ["$c/", $c]) }
 my %seen; my @cats = sort grep { !$seen{$_}++ } map { $_->{CAT} } @posts;
 my %blog = (
   BLOG_LEAD  => @posts ? render('{{> blog-lead}}', { %{$posts[0]}, ART => tile($posts[0], 'blog-lead__art') }, 'blog lead') : '',
@@ -266,7 +271,10 @@ my %blog = (
 for my $file (sort glob "$SRC/pages/*.html") {
   my ($name) = $file =~ m#/([\w-]+)\.html$#;
   my ($m, $body) = meta(slurp($file));
-  my $content = $name eq 'blog' ? render($body, \%blog, 'pages/blog') : $body;
+  # Page bodies may use the blog lists and the catalog counts (products: "N services shown").
+  my $svc = () = $body =~ /<li class="svc"/g;
+  my $rest = (1412 - $svc) =~ s/(\d)(?=(\d{3})+$)/$1,/gr;   # 1412 matches the hero and 51-products-filter.js
+  my $content = render($body, { %blog, SVC_COUNT => $svc, SVC_REST => $rest }, "pages/$name");
   my $path = "$name.html"; my $url = url_for($path);
   my $label = plain($m->{TITLE}) =~ s/\s*\\.*$//r;
   my %o = (path => $path, schema => [faq_schema($content, $url)]);
@@ -280,9 +288,9 @@ for my $file (sort glob "$SRC/pages/*.html") {
   }
   # Error pages keep their file name: hosts look for /404.html.
   spew("$OUT/" . ($m->{NOINDEX} ? $path : out_file($path)), page($m, $content, "pages/$name", %o));
-  push @redirects, ["/$path", clean_path($path)] unless $m->{NOINDEX} || $name eq 'index';
+  push @redirects, old_urls($path) unless $m->{NOINDEX} || $name eq 'index';
 }
-push @redirects, map { ["/$_->{HREF}", clean_path($_->{HREF})] } @posts;
+push @redirects, map { old_urls($_->{HREF}) } @posts;
 
 # ---------- sitemap, robots, feed, manifest ----------
 spew("$OUT/sitemap.xml", join '', qq{<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n},
@@ -379,7 +387,7 @@ spew("$OUT/_headers", <<'TXT');
 TXT
 
 spew("$OUT/_redirects", join '', "# Redirects for hosts that read a _redirects file (Netlify, Cloudflare Pages).\n",
-  "# /index goes home; old .html URLs go to their clean URLs. Other hosts get the\n",
+  "# /index goes home; .html and trailing-slash URLs go to the clean URL. Other hosts get the\n",
   "# same result from the fallback in src/scripts/05-clean-urls.js.\n",
   map { "$_->[0] $_->[1] 301\n" } @redirects);
 
@@ -403,8 +411,13 @@ find({ no_chdir => 1, wanted => sub {
     push @warn, "$rel: description is " . length($d) . " characters; aim for 70-160" if length $d > 165 || length $d < 70;
     push @err, "$rel: no canonical link" unless $html =~ /<link rel="canonical"/;
   }
-  # Links: internal URLs are root-absolute and clean; a folder URL needs its index.html.
-  my $exists = sub { my $p = shift; $p .= 'index.html' if $p =~ m{/$}; -e "$OUT$p" };
+  # Links: internal URLs are root-absolute and clean: / is index.html, /x is x.html.
+  my $exists = sub {
+    my $p = shift;
+    return -e "$OUT/index.html" if $p eq '/';
+    $p .= '.html' unless $p =~ m{\.[a-z0-9]+$}i;
+    return -e "$OUT$p";
+  };
   while ($html =~ m{"\Q$SITE\E(/[^"#?]*)"}g) {
     push @err, "$rel: absolute URL to missing page or file $1" unless $exists->($1);
   }
@@ -413,6 +426,7 @@ find({ no_chdir => 1, wanted => sub {
     next if $url eq '' || $url =~ m{^[a-z][a-z0-9+.-]*:}i;
     push @err, "$rel: internal link $url should be root-absolute" unless $url =~ m{^/};
     push @err, "$rel: link $url still ends in .html" if $url =~ /\.html$/;
+    push @err, "$rel: link $url has a trailing slash" if $url =~ m{./$};
     push @err, "$rel: broken link $url" unless $exists->($url);
   }
   while ($html =~ m{(<a\b[^>]*\Q$FULFILMENT\E[^>]*>)}g) {
